@@ -1,0 +1,45 @@
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#182a42}
+header{background:#123b70;color:white;padding:15px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:23px;font-weight:bold;color:white;text-decoration:none}
+nav{display:flex;align-items:center;gap:15px}
+nav a{color:white;text-decoration:none}
+button,.btn{border:0;border-radius:8px;padding:11px 16px;background:#e9b949;color:#17243a;font-weight:bold;cursor:pointer;text-decoration:none}
+#menuBtn{display:none}
+.hero{text-align:center;padding:65px 5%;background:linear-gradient(120deg,#123b70,#2869a9);color:white}
+.hero h1{font-size:clamp(28px,5vw,46px)}
+.hero p{line-height:1.7}
+.section{max-width:1150px;margin:auto;padding:35px 5%}
+.section h2{text-align:center;color:#123b70}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.classCard,.materialCard{background:white;border-radius:12px;padding:18px;box-shadow:0 3px 14px #102d5012}
+.classCard{text-align:center;color:#123b70;font-weight:bold;cursor:pointer}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:20px 0}
+input,select{width:100%;padding:12px;border:1px solid #ccd6e2;border-radius:8px;background:white}
+.materialCard h3{color:#123b70}
+.materialCard a{display:inline-block;margin-top:10px;color:#145ba1}
+.ad{text-align:center;background:#e6ebf2;color:#66758a;padding:22px;margin:20px auto;max-width:900px}
+.chat{max-width:650px;margin:auto;background:white;border-radius:12px;padding:15px}
+#messages{height:250px;overflow:auto;border-bottom:1px solid #ddd;padding:10px}
+.ai{background:#e5effb;padding:12px;border-radius:10px}
+.user{background:#dff4e6;padding:12px;border-radius:10px;text-align:right}
+#aiForm{display:flex;gap:8px;padding-top:12px}
+#aiForm input{flex:1}
+.small{font-size:12px;color:#68778b;text-align:center}
+.form{max-width:550px;margin:auto;display:grid;gap:12px;background:white;padding:18px;border-radius:12px}
+footer{text-align:center;background:#102d50;color:white;padding:25px}
+footer a{color:#ffe08a;margin:8px}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:10;padding:15px;overflow:auto}
+.modal[hidden],section[hidden],button[hidden]{display:none}
+.modalBox{position:relative;background:white;width:min(100%,450px);padding:25px;border-radius:14px;max-height:90vh;overflow:auto}
+.close{position:absolute;right:10px;top:10px}
+@media(max-width:700px){
+#menuBtn{display:block}
+header{flex-wrap:wrap}
+nav{display:none;width:100%;flex-direction:column;align-items:stretch;padding-top:15px}
+nav.open{display:flex}
+nav a,nav button{text-align:center;padding:10px}
+.hero{padding:45px 5%}
+}
