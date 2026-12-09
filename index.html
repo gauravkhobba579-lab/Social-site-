@@ -1,109 +1,75 @@
-
-
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#7028d8">
-  <title>G Connect</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b70"><meta name="description" content="EduSathi — दिल्ली के सरकारी स्कूलों के विद्यार्थियों के लिए स्वतंत्र शैक्षिक मंच।">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>EduSathi | Delhi Government School Learning Hub</title>
+<style>
+:root{--blue:#164b85;--blue2:#246db1;--ink:#18283d;--muted:#64748b;--bg:#f3f7fc;--line:#dce5f0;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:linear-gradient(120deg,#102f58,#1c64a7);color:white;padding:17px max(16px,calc((100% - 1120px)/2))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-size:25px;font-weight:850}.brand span{color:#ffd36b}.sub{opacity:.88;font-size:12px}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}nav button{border:1px solid #ffffff55;background:#ffffff12;color:white;border-radius:999px;padding:9px 13px;cursor:pointer}nav button.active,nav button:hover{background:white;color:var(--blue)}
+main{max-width:1120px;margin:22px auto;padding:0 16px}.hero{background:white;border:1px solid var(--line);border-radius:22px;padding:25px;display:grid;grid-template-columns:1.5fr 1fr;gap:18px;box-shadow:0 8px 30px #17385d0a}
+h1{font-size:clamp(25px,4vw,39px);margin:0 0 9px;color:#123b70}.hero p{color:var(--muted);line-height:1.65}.hero-art{background:linear-gradient(140deg,#e4f1ff,#fff3d9);border-radius:17px;display:grid;place-items:center;font-size:70px;min-height:150px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stat{background:#f5f9ff;border:1px solid var(--line);padding:12px;border-radius:13px}.stat b{display:block;color:var(--blue);font-size:19px}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}.panel h2{margin:0 0 14px;font-size:21px;color:#123b70}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff}.card h3{margin:0 0 7px;font-size:16px}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;border-radius:999px;padding:4px 9px;background:#eaf3ff;color:#1c5c9b;font-size:12px;margin:3px 3px 3px 0}
+label{font-size:13px;font-weight:650;display:block;margin:9px 0 5px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd7e5;border-radius:10px;background:white;font:inherit;color:var(--ink)}textarea{min-height:78px;resize:vertical}
+button,.btn{font:inherit}.primary{border:0;background:var(--blue2);color:white;padding:11px 16px;border-radius:10px;font-weight:700;cursor:pointer}.secondary{border:1px solid var(--line);background:#f7faff;color:var(--blue);padding:10px 14px;border-radius:10px;cursor:pointer}
+.row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.toolbar{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px;margin-bottom:12px}.hidden{display:none!important}.notice{padding:11px 13px;background:#fff8e7;border:1px solid #f2dfaa;border-radius:11px;color:#765414;font-size:13px;margin:12px 0}.success{background:#eaf8ef;border-color:#bfe6cb;color:#176235}.error{background:#fff0f0;border-color:#f0c4c4;color:#962626}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.filelink{color:#155a9b;font-weight:650;word-break:break-all}footer{text-align:center;color:var(--muted);font-size:12px;padding:28px 16px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero-art{min-height:100px}.grid{grid-template-columns:1fr 1fr}.toolbar,.row{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:420px){.grid{grid-template-columns:1fr}.brand{font-size:22px}}
+</style>
 </head>
 <body>
-
-<header class="topbar">
-  <h1>G<span>Connect</span></h1>
-  <div class="top-actions">
-    <button aria-label="Notifications">♡</button>
-    <button aria-label="Messages">✉</button>
-  </div>
-</header>
-
+<header><div class="top"><div><div class="brand">📘 Edu<span>Sathi</span></div><div class="sub">Delhi Government School Learning Hub · Independent Private Platform</div></div><div class="actions"><span id="userLabel" class="sub">लॉगिन नहीं है</span><button id="authBtn" class="secondary">Login / Sign up</button></div></div>
+<nav><button class="active" data-page="home">Home</button><button data-page="materials">Study Material</button><button data-page="schools">School Directory</button><button data-page="about">About</button><button data-page="admin" id="adminNav" class="hidden">Admin Panel</button></nav></header>
 <main>
-  <section class="stories">
-    <div class="story">
-      <div class="story-ring add">+</div>
-      <small>Your story</small>
-    </div>
-    <div class="story">
-      <div class="story-ring"><span>R</span></div>
-      <small>Rahul</small>
-    </div>
-    <div class="story">
-      <div class="story-ring"><span>A</span></div>
-      <small>Aman</small>
-    </div>
-    <div class="story">
-      <div class="story-ring"><span>S</span></div>
-      <small>Simran</small>
-    </div>
-    <div class="story">
-      <div class="story-ring"><span>K</span></div>
-      <small>Karan</small>
-    </div>
-  </section>
-
-  <section class="feed-heading">
-    <h2>Discover</h2>
-    <span>Explore your community</span>
-  </section>
-
-  <article class="post">
-    <div class="post-user">
-      <div class="avatar">G</div>
-      <div>
-        <strong>G Connect</strong>
-        <small>Official demo account</small>
-      </div>
-      <button class="more">•••</button>
-    </div>
-
-    <div class="post-image">
-      <div class="post-art">
-        <span>WELCOME TO</span>
-        <h2>G CONNECT</h2>
-        <p>Connect • Share • Grow</p>
-      </div>
-    </div>
-
-    <div class="post-actions">
-      <button class="like-btn">♡</button>
-      <button class="comment-btn">▢</button>
-      <button>↗</button>
-      <span class="save">♧</span>
-    </div>
-
-    <p class="likes"><span class="like-count">0</span> likes</p>
-    <p class="caption">
-      <strong>gconnect</strong>
-      Welcome to our new social community!
-    </p>
-    <p class="comments" aria-live="polite"></p>
-    <form class="comment-form">
-      <input type="text" placeholder="Write a comment..." maxlength="200">
-      <button type="submit">Post</button>
-    </form>
-  </article>
-
-  <section class="join-card">
-    <h2>Welcome to G Connect!</h2>
-    <p>A place to share ideas and connect with people.</p>
-    <button onclick="showMessage()">Explore G Connect</button>
-  </section>
+<div id="setupNotice" class="notice hidden">Supabase configure नहीं है। README-HI.txt में दिए गए steps पूरे करें।</div>
+<section id="page-home"><div class="hero"><div><span class="pill">कक्षा 1 से 12 तक</span><h1>पढ़ाई का साथी,<br>हर कक्षा के लिए।</h1><p>दिल्ली के सरकारी स्कूलों के विद्यार्थियों, शिक्षकों और अभिभावकों के लिए Notes, Books के अधिकृत लिंक, प्रश्न-उत्तर, worksheets और exam preparation material — एक ही जगह।</p><div class="actions"><button class="primary" onclick="showPage('materials')">Study Material देखें</button><button class="secondary" onclick="showPage('schools')">स्कूल खोजें</button></div><div class="stats"><div class="stat"><b>1–12</b><span class="muted">Classes</span></div><div class="stat"><b>Delhi</b><span class="muted">Coverage</span></div><div class="stat"><b>Free</b><span class="muted">Learning access</span></div></div></div><div class="hero-art">🎓📚</div></div>
+<div class="panel"><h2>EduSathi पर क्या मिलेगा?</h2><div class="grid"><div class="card"><h3>📚 Notes & Books</h3><div class="muted">कक्षा और विषय के अनुसार नोट्स तथा अधिकृत पुस्तक लिंक।</div></div><div class="card"><h3>📝 प्रश्न-उत्तर</h3><div class="muted">अभ्यास प्रश्न, MCQ और chapter-wise solutions।</div></div><div class="card"><h3>🏫 School Directory</h3><div class="muted">Admin द्वारा सत्यापित दिल्ली सरकारी स्कूलों की जानकारी।</div></div></div></div></section>
+<section id="page-materials" class="hidden"><div class="panel"><h2>Study Material</h2><div class="toolbar"><input id="matSearch" placeholder="नाम, विषय या अध्याय खोजें"><select id="matClass"><option value="">सभी कक्षाएँ</option></select><select id="matType"><option value="">सभी प्रकार</option><option>Notes</option><option>Book Link</option><option>Question Answer</option><option>Sample Paper</option><option>Worksheet</option><option>Other</option></select></div><div id="materialsList" class="grid"></div></div></section>
+<section id="page-schools" class="hidden"><div class="panel"><h2>Delhi Government School Directory</h2><p class="muted">केवल सत्यापित सरकारी स्कूलों की entries यहाँ दिखाई जाएँगी।</p><input id="schoolSearch" placeholder="स्कूल, जिला या क्षेत्र खोजें"><div id="schoolsList" class="grid" style="margin-top:12px"></div></div></section>
+<section id="page-about" class="hidden"><div class="panel"><h2>EduSathi के बारे में</h2><p>EduSathi एक स्वतंत्र, निजी शैक्षिक मंच है। यह दिल्ली सरकार, शिक्षा निदेशालय या किसी सरकारी स्कूल की आधिकारिक वेबसाइट नहीं है।</p><p>यहाँ केवल ऐसी सामग्री प्रकाशित की जानी चाहिए जिसे अपलोड करने या लिंक साझा करने की अनुमति हो। आधिकारिक पुस्तकों के लिए संबंधित सरकारी/प्रकाशक स्रोतों के लिंक दें।</p><h3>Privacy</h3><p>केवल आवश्यक account जानकारी रखें। विद्यार्थियों की निजी जानकारी सार्वजनिक न करें। बच्चों के उपयोग के लिए अभिभावक/स्कूल की उचित सहमति और लागू नियमों का पालन करें।</p></div></section>
+<section id="page-admin" class="hidden"><div class="panel"><h2>Admin Panel</h2><div class="notice">Admin role केवल वेबसाइट के मालिक को database से दिया जाता है। Public signup से कोई Admin नहीं बन सकता।</div>
+<h3>Study Material जोड़ें</h3><form id="materialForm"><div class="row"><div><label>Title</label><input name="title" required></div><div><label>Class</label><select name="class_no" class="classSelect" required></select></div><div><label>Subject</label><input name="subject" required></div><div><label>Chapter</label><input name="chapter"></div><div><label>Type</label><select name="type"><option>Notes</option><option>Book Link</option><option>Question Answer</option><option>Sample Paper</option><option>Worksheet</option><option>Other</option></select></div><div><label>Medium</label><select name="medium"><option>Hindi</option><option>English</option><option>Bilingual</option></select></div></div><label>Description</label><textarea name="description"></textarea><label>PDF file (optional, max 15 MB)</label><input name="file" type="file" accept="application/pdf"><label>External official resource URL (optional)</label><input name="resource_url" type="url" placeholder="https://..."><label><input name="published" type="checkbox" checked style="width:auto"> Publish now</label><button class="primary">Save Material</button></form>
+<hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Government School जोड़ें</h3><form id="schoolForm"><div class="row"><div><label>School Name</label><input name="name" required></div><div><label>District</label><input name="district" required></div><div><label>Area</label><input name="area"></div><div><label>Address</label><input name="address"></div><div><label>School ID / Code</label><input name="school_code"></div><div><label>Official Website</label><input name="website" type="url"></div></div><label><input name="verified" type="checkbox" style="width:auto"> मैंने सरकारी स्रोत से स्कूल की जानकारी सत्यापित की है</label><button class="primary">Save School</button></form><div id="adminMsg"></div></div></section>
 </main>
-
-<nav class="bottom-nav">
-  <button class="active" onclick="showTab('Home')">⌂<small>Home</small></button>
-  <button onclick="showTab('Search')">⌕<small>Search</small></button>
-  <button onclick="showTab('Create')">＋<small>Create</small></button>
-  <button onclick="showTab('Activity')">♡<small>Activity</small></button>
-  <button onclick="showTab('Profile')">◉<small>Profile</small></button>
-</nav>
-
-<div id="message" class="toast" aria-live="polite"></div>
-
-<script src="script.js"></script>
-</body>
-</html>
-
-          
+<div id="authModal" class="hidden" style="position:fixed;inset:0;background:#10243c99;z-index:5;place-items:center;padding:15px"><div class="panel" style="width:min(440px,100%);margin:0"><div class="actions"><h2 style="margin-right:auto">EduSathi Login</h2><button class="secondary" onclick="closeAuth()">✕</button></div><form id="authForm"><label>Email</label><input name="email" type="email" required><label>Password</label><input name="password" type="password" minlength="6" required><label>Account type</label><select name="role"><option value="student">Student</option><option value="teacher">Teacher</option><option value="parent">Parent</option></select><div class="actions" style="margin-top:14px"><button class="primary" type="submit">Login</button><button class="secondary" type="button" id="signupBtn">Create account</button></div></form><div id="authMsg" class="muted"></div></div></div>
+<footer>EduSathi एक स्वतंत्र Private Education Platform है। यह दिल्ली सरकार या किसी सरकारी स्कूल की आधिकारिक वेबसाइट नहीं है।</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// केवल Supabase Project URL और anon/public key डालें। Service Role Key कभी न डालें।
+const SUPABASE_URL="YOUR_SUPABASE_URL";
+const SUPABASE_ANON_KEY="YOUR_SUPABASE_ANON_KEY";
+const configured=SUPABASE_URL.startsWith("https://")&&!SUPABASE_URL.includes("YOUR_")&&!SUPABASE_ANON_KEY.includes("YOUR_");
+const db=configured?window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
+let currentUser=null,currentProfile=null,materials=[],schools=[];
+const $=s=>document.querySelector(s);
+for(let i=1;i<=12;i++){let op=`<option value="${i}">Class ${i}</option>`;$('#matClass').insertAdjacentHTML('beforeend',op);document.querySelectorAll('.classSelect').forEach(x=>x.insertAdjacentHTML('beforeend',op));}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function notice(el,t,kind='notice'){el.innerHTML=`<div class="notice ${kind}">${esc(t)}</div>`;}
+function showPage(p){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));$('#page-'+p).classList.remove('hidden');document.querySelectorAll('nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));if(p==='materials')loadMaterials();if(p==='schools')loadSchools();}
+window.showPage=showPage;
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+$('#setupNotice').classList.toggle('hidden',configured);
+function updateHeader(){$('#userLabel').textContent=currentUser?(currentProfile?.display_name||currentUser.email):'लॉगिन नहीं है';$('#authBtn').textContent=currentUser?'Logout':'Login / Sign up';$('#adminNav').classList.toggle('hidden',currentProfile?.role!=='admin');}
+async function refreshSession(){if(!db)return;const {data:{session}}=await db.auth.getSession();currentUser=session?.user||null;currentProfile=null;if(currentUser){const {data}=await db.from('profiles').select('*').eq('id',currentUser.id).maybeSingle();currentProfile=data;}updateHeader();}
+$('#authBtn').onclick=async()=>{if(currentUser){await db.auth.signOut();currentUser=null;currentProfile=null;updateHeader();}else{$('#authModal').classList.remove('hidden');$('#authModal').style.display='grid';}};
+window.closeAuth=()=>{$('#authModal').classList.add('hidden');$('#authModal').style.display='none';};
+$('#authForm').onsubmit=async e=>{e.preventDefault();if(!db)return notice($('#authMsg'),'पहले Supabase configure करें।','error');const f=new FormData(e.target);const {error}=await db.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});if(error)return notice($('#authMsg'),error.message,'error');closeAuth();await refreshSession();};
+$('#signupBtn').onclick=async()=>{if(!db)return notice($('#authMsg'),'पहले Supabase configure करें।','error');const f=new FormData($('#authForm'));const {error}=await db.auth.signUp({email:f.get('email'),password:f.get('password'),options:{data:{display_name:f.get('email').split('@')[0]}}});if(error)notice($('#authMsg'),error.message,'error');else notice($('#authMsg'),'Account बन गया। Email confirmation माँगी जा सकती है; inbox जाँचें।','success');};
+async function loadMaterials(){if(!db){$('#materialsList').innerHTML='<p class="muted">Supabase setup के बाद सामग्री दिखाई देगी।</p>';return;}const {data,error}=await db.from('materials').select('*').eq('published',true).order('created_at',{ascending:false});if(error){$('#materialsList').textContent=error.message;return;}materials=data||[];renderMaterials();}
+function renderMaterials(){let q=$('#matSearch').value.toLowerCase(),cl=$('#matClass').value,tp=$('#matType').value;let a=materials.filter(x=>(!cl||String(x.class_no)===cl)&&(!tp||x.type===tp)&&[x.title,x.subject,x.chapter,x.description].join(' ').toLowerCase().includes(q));$('#materialsList').innerHTML=a.length?a.map(x=>`<article class="card"><span class="pill">Class ${x.class_no}</span><span class="pill">${esc(x.type)}</span><h3>${esc(x.title)}</h3><div class="muted">${esc(x.subject)} · ${esc(x.chapter||'')} · ${esc(x.medium||'')}</div><p class="muted">${esc(x.description||'')}</p>${x.file_url?`<p><a class="filelink" target="_blank" rel="noopener" href="${esc(x.file_url)}">PDF खोलें / डाउनलोड करें ↗</a></p>`:''}${x.resource_url?`<p><a class="filelink" target="_blank" rel="noopener" href="${esc(x.resource_url)}">Official resource ↗</a></p>`:''}</article>`).join(''):'<p class="muted">अभी सामग्री उपलब्ध नहीं है।</p>';}
+$('#matSearch').oninput=renderMaterials;$('#matClass').onchange=renderMaterials;$('#matType').onchange=renderMaterials;
+async function loadSchools(){if(!db){$('#schoolsList').innerHTML='<p class="muted">Supabase setup के बाद स्कूल दिखाई देंगे।</p>';return;}const {data,error}=await db.from('schools').select('*').eq('verified',true).order('name');if(error){$('#schoolsList').textContent=error.message;return;}schools=data||[];renderSchools();}
+function renderSchools(){let q=$('#schoolSearch').value.toLowerCase(),a=schools.filter(x=>[x.name,x.district,x.area,x.address].join(' ').toLowerCase().includes(q));$('#schoolsList').innerHTML=a.length?a.map(x=>`<article class="card"><h3>🏫 ${esc(x.name)}</h3><div class="muted">${esc(x.district)} · ${esc(x.area||'')}</div><p class="muted">${esc(x.address||'')}</p>${x.school_code?`<span class="pill">Code: ${esc(x.school_code)}</span>`:''}${x.website?`<p><a class="filelink" href="${esc(x.website)}" target="_blank" rel="noopener">Official website ↗</a></p>`:''}</article>`).join(''):'<p class="muted">अभी verified school entries नहीं हैं।</p>';}
+$('#schoolSearch').oninput=renderSchools;
+async function requireAdmin(){if(!currentUser||currentProfile?.role!=='admin')throw Error('यह सुविधा केवल Admin के लिए है।');}
+$('#materialForm').onsubmit=async e=>{e.preventDefault();try{await requireAdmin();let f=new FormData(e.target),file=f.get('file'),file_url=null;if(file?.size){if(file.type!=='application/pdf'||file.size>15*1024*1024)throw Error('केवल 15 MB तक की PDF upload करें।');let path=`${currentUser.id}/${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;let up=await db.storage.from('study-materials').upload(path,file);if(up.error)throw up.error;file_url=db.storage.from('study-materials').getPublicUrl(path).data.publicUrl;}let {error}=await db.from('materials').insert({title:f.get('title'),class_no:+f.get('class_no'),subject:f.get('subject'),chapter:f.get('chapter'),type:f.get('type'),medium:f.get('medium'),description:f.get('description'),file_url,resource_url:f.get('resource_url')||null,published:f.has('published'),created_by:currentUser.id});if(error)throw error;notice($('#adminMsg'),'Material save हो गया।','success');e.target.reset();}catch(err){notice($('#adminMsg'),err.message,'error');}};
+$('#schoolForm').onsubmit=async e=>{e.preventDefault();try{await requireAdmin();let f=new FormData(e.target),{error}=await db.from('schools').insert({name:f.get('name'),district:f.get('district'),area:f.get('area'),address:f.get('address'),school_code:f.get('school_code'),website:f.get('website'),verified:f.has('verified')});if(error)throw error;notice($('#adminMsg'),'School entry save हुई।','success');e.target.reset();}catch(err){notice($('#adminMsg'),err.message,'error');}};
+if(db){refreshSession();db.auth.onAuthStateChange(()=>setTimeout(refreshSession,0));}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
