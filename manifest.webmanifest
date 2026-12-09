@@ -1,0 +1,19 @@
+
+{
+  "name": "EduSathi",
+  "short_name": "EduSathi",
+  "description": "Students ke liye independent education platform",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f7fc",
+  "theme_color": "#123b70",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
